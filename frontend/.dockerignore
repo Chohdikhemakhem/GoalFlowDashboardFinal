@@ -1,0 +1,14 @@
+node_modules
+dist
+npm-debug.log*
+.env
+.env.*
+!.env.example
+!.env.production
+*.secret
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt

@@ -1,0 +1,71 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - pgdata_prod:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      ENVIRONMENT: production
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY}
+      JWT_ISSUER: ${JWT_ISSUER:-metrics-gp-mcr}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-metrics-gp-mcr-users}
+      CORS_ORIGINS: ${CORS_ORIGINS:?Set CORS_ORIGINS}
+      BONUS_MODULE_ACTIVE: ${BONUS_MODULE_ACTIVE:-false}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      COOKIE_SAMESITE: ${COOKIE_SAMESITE:-strict}
+      BOOTSTRAP_SUPERADMIN_EMAIL: ${BOOTSTRAP_SUPERADMIN_EMAIL:-}
+      BOOTSTRAP_SUPERADMIN_PASSWORD: ${BOOTSTRAP_SUPERADMIN_PASSWORD:-}
+      BOOTSTRAP_SUPERADMIN_FULL_NAME: ${BOOTSTRAP_SUPERADMIN_FULL_NAME:-}
+      # The Planning scheduler is an explicitly operated worker, never an API
+      # startup side effect.
+      PLANNING_SCHEDULER_ENABLED: ${PLANNING_SCHEDULER_ENABLED:-false}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_USE_TLS: ${SMTP_USE_TLS:-true}
+      SMTP_USE_SSL: ${SMTP_USE_SSL:-false}
+      SMTP_FROM: ${SMTP_FROM:-}
+      ALERT_EMAIL_OVERRIDE: ${ALERT_EMAIL_OVERRIDE:-chohdi.khemakhem@microcred.com.tn}
+      MISSION_ORDER_TEMPLATE_PATH: ${MISSION_ORDER_TEMPLATE_PATH:-/opt/microcred-reference/Ordre de mission V4.docx}
+      AGENT_MATRICULE_PATH: ${AGENT_MATRICULE_PATH:-/opt/microcred-reference/agent-mat.xlsx}
+      MISSION_ORDER_STORAGE_DIR: ${MISSION_ORDER_STORAGE_DIR:-/app/data/mission_orders}
+    ports:
+      - "8000:8000"
+    volumes:
+      - "${MISSION_ORDER_TEMPLATE_HOST_PATH:-./Ordre de mission V4.docx}:/opt/microcred-reference/Ordre de mission V4.docx:ro"
+      - "${AGENT_MATRICULE_HOST_PATH:-./agent-mat.xlsx}:/opt/microcred-reference/agent-mat.xlsx:ro"
+      - mission_order_storage_prod:/app/data/mission_orders
+    depends_on:
+      db:
+        condition: service_healthy
+    # Never seed, migrate, normalize users, or generate Planning data while
+    # starting the production API.
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata_prod:
+  mission_order_storage_prod:

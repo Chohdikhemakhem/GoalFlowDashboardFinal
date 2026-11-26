@@ -1,0 +1,381 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1200" viewBox="0 0 1920 1200" role="img" aria-labelledby="title desc">
+<title id="title">MICROCRED GOAL FLOW — ARCHITECTURE LOGIQUE</title>
+<desc id="desc">Organisation fonctionnelle, services métier et circulation des données</desc>
+
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0B1B2B" flood-opacity="0.12"/>
+  </filter>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1E5BB8"/></marker>
+  <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18A6A6"/></marker>
+  <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8799AA"/></marker>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; }
+    .title { font-size: 34px; font-weight: 750; fill: #FFFFFF; letter-spacing: .2px; }
+    .subtitle { font-size: 18px; font-weight: 400; fill: #D8E6F2; }
+    .section { font-size: 20px; font-weight: 700; fill: #19324A; }
+    .card-title { font-size: 17px; font-weight: 700; fill: #19324A; }
+    .card-text { font-size: 14px; font-weight: 450; fill: #60758A; }
+    .small { font-size: 12.5px; font-weight: 500; fill: #60758A; }
+    .tiny { font-size: 11.5px; font-weight: 500; fill: #60758A; }
+  </style>
+</defs>
+
+<rect x="0" y="0" width="1920" height="1200" rx="0" fill="#F4F7FB" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="1920" height="120" rx="0" fill="#0B1B2B" stroke="none" stroke-width="1.5"/>
+<rect x="48" y="25" width="120" height="70" rx="14" fill="#FFFFFF" stroke="#D5E1EB" stroke-width="1.5"/>
+<image href="data:image/png;base64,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" x="58" y="31" width="100" height="58" preserveAspectRatio="xMidYMid meet"/>
+<text x="195" y="52" font-size="34" font-weight="750" fill="#FFFFFF" text-anchor="start" opacity="1.0">MICROCRED GOAL FLOW — ARCHITECTURE LOGIQUE</text>
+<text x="195" y="83" font-size="18" font-weight="500" fill="#D8E6F2" text-anchor="start" opacity="1.0">Organisation fonctionnelle, services métier et circulation des données</text>
+<rect x="1630" y="35" width="242" height="42" rx="21" fill="#163A5B" stroke="#2B5678" stroke-width="1.5"/>
+<text x="1751" y="61" font-size="14" font-weight="650" fill="#BFE9E8" text-anchor="middle" opacity="1.0">VUE FONCTIONNELLE • ÉTAT ACTUEL</text>
+<rect x="40" y="150" width="300" height="680" rx="20" fill="#EAF2FF" stroke="#CBD8E5" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="72" cy="180" r="15" fill="#1E5BB8" stroke="none" stroke-width="1.5"/>
+<text x="72" y="185" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">01</text>
+<text x="97" y="186" font-size="20" font-weight="750" fill="#19324A" text-anchor="start" opacity="1.0">ACTEURS &amp; PÉRIMÈTRES</text>
+<line x1="97" y1="199" x2="318" y2="199" stroke="#CBD8E5" stroke-width="1" fill="none" opacity="1.0"/>
+<rect x="365" y="150" width="650" height="680" rx="20" fill="#FFFFFF" stroke="#CBD8E5" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="397" cy="180" r="15" fill="#18A6A6" stroke="none" stroke-width="1.5"/>
+<text x="397" y="185" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">02</text>
+<text x="422" y="186" font-size="20" font-weight="750" fill="#19324A" text-anchor="start" opacity="1.0">EXPÉRIENCE &amp; MODULES</text>
+<line x1="422" y1="199" x2="993" y2="199" stroke="#CBD8E5" stroke-width="1" fill="none" opacity="1.0"/>
+<rect x="1040" y="150" width="500" height="680" rx="20" fill="#FFFFFF" stroke="#CBD8E5" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="1072" cy="180" r="15" fill="#1E5BB8" stroke="none" stroke-width="1.5"/>
+<text x="1072" y="185" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">03</text>
+<text x="1097" y="186" font-size="20" font-weight="750" fill="#19324A" text-anchor="start" opacity="1.0">SERVICES MÉTIER</text>
+<line x1="1097" y1="199" x2="1518" y2="199" stroke="#CBD8E5" stroke-width="1" fill="none" opacity="1.0"/>
+<rect x="1565" y="150" width="315" height="680" rx="20" fill="#FFFFFF" stroke="#CBD8E5" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="1597" cy="180" r="15" fill="#16815D" stroke="none" stroke-width="1.5"/>
+<text x="1597" y="185" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">04</text>
+<text x="1622" y="186" font-size="20" font-weight="750" fill="#19324A" text-anchor="start" opacity="1.0">DONNÉES &amp; RÉFÉRENTIELS</text>
+<line x1="1622" y1="199" x2="1858" y2="199" stroke="#CBD8E5" stroke-width="1" fill="none" opacity="1.0"/>
+<rect x="62" y="220" width="256" height="103" rx="14" fill="#FFFFFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="62" y="220" width="6" height="103" rx="3" fill="#0B1B2B" stroke="none" stroke-width="1.5"/>
+<circle cx="93" cy="250" r="16" fill="#0B1B2B" stroke="none" stroke-width="1.5"/>
+<text x="93" y="255" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">GA</text>
+<text x="119" y="248" font-size="15" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Gouvernance globale</text>
+<text x="84" y="272" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="84" dy="0">SUPER_ADMIN · ADMIN</tspan>
+</text>
+<text x="84" y="292" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="84" dy="0">COMMITTEE_MEMBER</tspan>
+</text>
+<rect x="62" y="336" width="256" height="103" rx="14" fill="#FFFFFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="62" y="336" width="6" height="103" rx="3" fill="#1E5BB8" stroke="none" stroke-width="1.5"/>
+<circle cx="93" cy="366" r="16" fill="#1E5BB8" stroke="none" stroke-width="1.5"/>
+<text x="93" y="371" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">RR</text>
+<text x="119" y="364" font-size="15" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Pilotage régional</text>
+<text x="84" y="388" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="84" dy="0">REGIONAL_MANAGER_NORD</tspan>
+</text>
+<text x="84" y="408" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="84" dy="0">REGIONAL_MANAGER_SUD</tspan>
+</text>
+<rect x="62" y="452" width="256" height="103" rx="14" fill="#FFFFFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="62" y="452" width="6" height="103" rx="3" fill="#18A6A6" stroke="none" stroke-width="1.5"/>
+<circle cx="93" cy="482" r="16" fill="#18A6A6" stroke="none" stroke-width="1.5"/>
+<text x="93" y="487" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">CA</text>
+<text x="119" y="480" font-size="15" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Pilotage agence</text>
+<text x="84" y="504" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="84" dy="0">AGENCY_MANAGER</tspan>
+</text>
+<text x="84" y="524" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="84" dy="0">Périmètre agence</tspan>
+</text>
+<rect x="62" y="568" width="256" height="103" rx="14" fill="#FFFFFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="62" y="568" width="6" height="103" rx="3" fill="#16815D" stroke="none" stroke-width="1.5"/>
+<circle cx="93" cy="598" r="16" fill="#16815D" stroke="none" stroke-width="1.5"/>
+<text x="93" y="603" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">GP</text>
+<text x="119" y="596" font-size="15" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Gestion portefeuille</text>
+<text x="84" y="620" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="84" dy="0">PORTFOLIO_MANAGER</tspan>
+</text>
+<text x="84" y="640" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="84" dy="0">Périmètre agent / portefeuille</tspan>
+</text>
+<rect x="62" y="684" width="256" height="103" rx="14" fill="#FFFFFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="62" y="684" width="6" height="103" rx="3" fill="#B66A11" stroke="none" stroke-width="1.5"/>
+<circle cx="93" cy="714" r="16" fill="#B66A11" stroke="none" stroke-width="1.5"/>
+<text x="93" y="719" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">SU</text>
+<text x="119" y="712" font-size="15" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Support opérationnel</text>
+<text x="84" y="736" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="84" dy="0">SUPPORT</tspan>
+</text>
+<text x="84" y="756" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="84" dy="0">Importation + Utilisateurs</tspan>
+</text>
+<rect x="62" y="790" width="256" height="24" rx="12" fill="#E1EAF3" stroke="none" stroke-width="1.5"/>
+<text x="190" y="807" font-size="12" font-weight="650" fill="#19324A" text-anchor="middle" opacity="1.0">RBAC + agence + région + agent</text>
+<rect x="388" y="220" width="194" height="126" rx="14" fill="#FCFEFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="388" y="220" width="6" height="126" rx="3" fill="#1E5BB8" stroke="none" stroke-width="1.5"/>
+<circle cx="419" cy="250" r="16" fill="#1E5BB8" stroke="none" stroke-width="1.5"/>
+<text x="419" y="255" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">KP</text>
+<text x="445" y="248" font-size="14" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Dashboard &amp; KPI</text>
+<text x="410" y="272" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="410" dy="0">Encours · PAR ·</tspan>
+<tspan x="410" dy="16.875">performance</tspan>
+</text>
+<rect x="598" y="220" width="194" height="126" rx="14" fill="#FCFEFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="598" y="220" width="6" height="126" rx="3" fill="#18A6A6" stroke="none" stroke-width="1.5"/>
+<circle cx="629" cy="250" r="16" fill="#18A6A6" stroke="none" stroke-width="1.5"/>
+<text x="629" y="255" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">RC</text>
+<text x="655" y="248" font-size="14" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Restructurés / consolidés</text>
+<text x="620" y="272" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="620" dy="0">Suivi opérationnel</tspan>
+<tspan x="620" dy="16.875">actif</tspan>
+</text>
+<rect x="808" y="220" width="194" height="126" rx="14" fill="#FCFEFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="808" y="220" width="6" height="126" rx="3" fill="#B66A11" stroke="none" stroke-width="1.5"/>
+<circle cx="839" cy="250" r="16" fill="#B66A11" stroke="none" stroke-width="1.5"/>
+<text x="839" y="255" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">OR</text>
+<text x="865" y="248" font-size="14" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Crédits Orpheline</text>
+<text x="830" y="272" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="830" dy="0">Classification GP</tspan>
+<tspan x="830" dy="16.875">actif</tspan>
+</text>
+<rect x="388" y="361" width="194" height="126" rx="14" fill="#FCFEFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="388" y="361" width="6" height="126" rx="3" fill="#1E5BB8" stroke="none" stroke-width="1.5"/>
+<circle cx="419" cy="391" r="16" fill="#1E5BB8" stroke="none" stroke-width="1.5"/>
+<text x="419" y="396" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">PL</text>
+<text x="445" y="389" font-size="14" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Planning &amp; visites</text>
+<text x="410" y="413" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="410" dy="0">Semaine · calendrier ·</tspan>
+<tspan x="410" dy="16.875">actions</tspan>
+</text>
+<rect x="598" y="361" width="194" height="126" rx="14" fill="#FCFEFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="598" y="361" width="6" height="126" rx="3" fill="#18A6A6" stroke="none" stroke-width="1.5"/>
+<circle cx="629" cy="391" r="16" fill="#18A6A6" stroke="none" stroke-width="1.5"/>
+<text x="629" y="396" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">OM</text>
+<text x="655" y="389" font-size="14" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Ordres de mission</text>
+<text x="620" y="413" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="620" dy="0">Génération DOCX ·</tspan>
+<tspan x="620" dy="16.875">matricules</tspan>
+</text>
+<rect x="808" y="361" width="194" height="126" rx="14" fill="#FCFEFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="808" y="361" width="6" height="126" rx="3" fill="#16815D" stroke="none" stroke-width="1.5"/>
+<circle cx="839" cy="391" r="16" fill="#16815D" stroke="none" stroke-width="1.5"/>
+<text x="839" y="396" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">IM</text>
+<text x="865" y="389" font-size="14" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Importation MCR</text>
+<text x="830" y="413" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="830" dy="0">CURRENT_STATE ·</tspan>
+<tspan x="830" dy="16.875">historiques</tspan>
+</text>
+<rect x="388" y="502" width="194" height="126" rx="14" fill="#FCFEFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="388" y="502" width="6" height="126" rx="3" fill="#1E5BB8" stroke="none" stroke-width="1.5"/>
+<circle cx="419" cy="532" r="16" fill="#1E5BB8" stroke="none" stroke-width="1.5"/>
+<text x="419" y="537" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">US</text>
+<text x="445" y="530" font-size="14" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Utilisateurs &amp; GP actifs</text>
+<text x="410" y="554" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="410" dy="0">Comptes · rôles ·</tspan>
+<tspan x="410" dy="16.875">lifecycle</tspan>
+</text>
+<rect x="598" y="502" width="194" height="126" rx="14" fill="#FCFEFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="598" y="502" width="6" height="126" rx="3" fill="#18A6A6" stroke="none" stroke-width="1.5"/>
+<circle cx="629" cy="532" r="16" fill="#18A6A6" stroke="none" stroke-width="1.5"/>
+<text x="629" y="537" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">OB</text>
+<text x="655" y="530" font-size="14" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Objectifs &amp; baisse PAR</text>
+<text x="620" y="554" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="620" dy="0">Cibles agence / agent</tspan>
+</text>
+<rect x="808" y="502" width="194" height="126" rx="14" fill="#FCFEFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="808" y="502" width="6" height="126" rx="3" fill="#16815D" stroke="none" stroke-width="1.5"/>
+<circle cx="839" cy="532" r="16" fill="#16815D" stroke="none" stroke-width="1.5"/>
+<text x="839" y="537" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">TG</text>
+<text x="865" y="530" font-size="14" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">TAEG &amp; simulateur TEG</text>
+<text x="830" y="554" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="830" dy="0">Analyse · règles ·</tspan>
+<tspan x="830" dy="16.875">simulation</tspan>
+</text>
+<rect x="388" y="643" width="194" height="126" rx="14" fill="#FCFEFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="388" y="643" width="6" height="126" rx="3" fill="#B66A11" stroke="none" stroke-width="1.5"/>
+<circle cx="419" cy="673" r="16" fill="#B66A11" stroke="none" stroke-width="1.5"/>
+<text x="419" y="678" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">EX</text>
+<text x="445" y="671" font-size="14" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Rapports &amp; exports</text>
+<text x="410" y="695" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="410" dy="0">Excel · PDF ·</tspan>
+<tspan x="410" dy="16.875">téléchargements</tspan>
+</text>
+<rect x="598" y="643" width="194" height="126" rx="14" fill="#FCFEFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="598" y="643" width="6" height="126" rx="3" fill="#1E5BB8" stroke="none" stroke-width="1.5"/>
+<circle cx="629" cy="673" r="16" fill="#1E5BB8" stroke="none" stroke-width="1.5"/>
+<text x="629" y="678" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">CF</text>
+<text x="655" y="671" font-size="14" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Configuration</text>
+<text x="620" y="695" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="620" dy="0">Visibilité modules ·</tspan>
+<tspan x="620" dy="16.875">limites ACM</tspan>
+</text>
+<rect x="808" y="643" width="194" height="126" rx="14" fill="#FCFEFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="808" y="643" width="6" height="126" rx="3" fill="#7B61A8" stroke="none" stroke-width="1.5"/>
+<circle cx="839" cy="673" r="16" fill="#7B61A8" stroke="none" stroke-width="1.5"/>
+<text x="839" y="678" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">BO</text>
+<text x="865" y="671" font-size="14" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Bonus</text>
+<text x="830" y="695" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="830" dy="0">Feature flag ·</tspan>
+<tspan x="830" dy="16.875">SUPER_ADMIN</tspan>
+</text>
+<rect x="1062" y="220" width="456" height="88" rx="14" fill="#FCFEFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="1062" y="220" width="6" height="88" rx="3" fill="#0B1B2B" stroke="none" stroke-width="1.5"/>
+<circle cx="1093" cy="250" r="16" fill="#0B1B2B" stroke="none" stroke-width="1.5"/>
+<text x="1093" y="255" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">ID</text>
+<text x="1119" y="248" font-size="15" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Identité, sessions &amp; autorisation</text>
+<text x="1084" y="272" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="1084" dy="0">JWT/cookies · rôles · visibilité · périmètre</tspan>
+</text>
+<rect x="1062" y="318" width="456" height="88" rx="14" fill="#FCFEFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="1062" y="318" width="6" height="88" rx="3" fill="#16815D" stroke="none" stroke-width="1.5"/>
+<circle cx="1093" cy="348" r="16" fill="#16815D" stroke="none" stroke-width="1.5"/>
+<text x="1093" y="353" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">IN</text>
+<text x="1119" y="346" font-size="15" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Imports, validation &amp; réconciliation</text>
+<text x="1084" y="370" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="1084" dy="0">MCR Excel · batches · GP · contrats restructurés</tspan>
+</text>
+<rect x="1062" y="416" width="456" height="88" rx="14" fill="#FCFEFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="1062" y="416" width="6" height="88" rx="3" fill="#1E5BB8" stroke="none" stroke-width="1.5"/>
+<circle cx="1093" cy="446" r="16" fill="#1E5BB8" stroke="none" stroke-width="1.5"/>
+<text x="1093" y="451" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">KP</text>
+<text x="1119" y="444" font-size="15" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">KPI, risque &amp; objectifs</text>
+<text x="1084" y="468" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="1084" dy="0">Daily metrics · PAR · TAEG/TEG · targets</tspan>
+</text>
+<rect x="1062" y="514" width="456" height="88" rx="14" fill="#FCFEFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="1062" y="514" width="6" height="88" rx="3" fill="#18A6A6" stroke="none" stroke-width="1.5"/>
+<circle cx="1093" cy="544" r="16" fill="#18A6A6" stroke="none" stroke-width="1.5"/>
+<text x="1093" y="549" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">PL</text>
+<text x="1119" y="542" font-size="15" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Planning opérationnel</text>
+<text x="1084" y="566" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="1084" dy="0">Génération · scoring · visites · scheduler · alertes</tspan>
+</text>
+<rect x="1062" y="612" width="456" height="88" rx="14" fill="#FCFEFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="1062" y="612" width="6" height="88" rx="3" fill="#B66A11" stroke="none" stroke-width="1.5"/>
+<circle cx="1093" cy="642" r="16" fill="#B66A11" stroke="none" stroke-width="1.5"/>
+<text x="1093" y="647" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">AG</text>
+<text x="1119" y="640" font-size="15" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Agents &amp; référentiels</text>
+<text x="1084" y="664" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="1084" dy="0">GP actifs · lifecycle · agences · matricules</tspan>
+</text>
+<rect x="1062" y="710" width="456" height="88" rx="14" fill="#FCFEFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="1062" y="710" width="6" height="88" rx="3" fill="#7B61A8" stroke="none" stroke-width="1.5"/>
+<circle cx="1093" cy="740" r="16" fill="#7B61A8" stroke="none" stroke-width="1.5"/>
+<text x="1093" y="745" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">RP</text>
+<text x="1119" y="738" font-size="15" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Reporting &amp; documents</text>
+<text x="1084" y="762" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="1084" dy="0">Exports Excel/PDF · ordres de mission DOCX</tspan>
+</text>
+<rect x="1587" y="220" width="271" height="105" rx="14" fill="#FCFEFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="1587" y="220" width="6" height="105" rx="3" fill="#1E5BB8" stroke="none" stroke-width="1.5"/>
+<text x="1609" y="248" font-size="15" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Identités</text>
+<text x="1609" y="272" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="1609" dy="0">users · roles · tokens</tspan>
+<tspan x="1609" dy="16.875">agents · agencies · matricules</tspan>
+</text>
+<rect x="1587" y="336" width="271" height="105" rx="14" fill="#FCFEFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="1587" y="336" width="6" height="105" rx="3" fill="#16815D" stroke="none" stroke-width="1.5"/>
+<text x="1609" y="364" font-size="15" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Portefeuille MCR</text>
+<text x="1609" y="388" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="1609" dy="0">import_batches · loans_raw</tspan>
+<tspan x="1609" dy="16.875">snapshots · daily_metrics</tspan>
+</text>
+<rect x="1587" y="452" width="271" height="105" rx="14" fill="#FCFEFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="1587" y="452" width="6" height="105" rx="3" fill="#18A6A6" stroke="none" stroke-width="1.5"/>
+<text x="1609" y="480" font-size="15" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Pilotage</text>
+<text x="1609" y="504" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="1609" dy="0">targets · PAR targets</tspan>
+<tspan x="1609" dy="16.875">bonus · module visibility</tspan>
+</text>
+<rect x="1587" y="568" width="271" height="105" rx="14" fill="#FCFEFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="1587" y="568" width="6" height="105" rx="3" fill="#B66A11" stroke="none" stroke-width="1.5"/>
+<text x="1609" y="596" font-size="15" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Planning</text>
+<text x="1609" y="620" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="1609" dy="0">weeks · items · actions</tspan>
+<tspan x="1609" dy="16.875">visites · alertes · missions</tspan>
+</text>
+<rect x="1587" y="684" width="271" height="105" rx="14" fill="#FCFEFF" stroke="#CBD8E5" stroke-width="1.5"/>
+<rect x="1587" y="684" width="6" height="105" rx="3" fill="#7B61A8" stroke="none" stroke-width="1.5"/>
+<text x="1609" y="712" font-size="15" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Analyses &amp; audit</text>
+<text x="1609" y="736" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="1609" dy="0">restructured · TAEG/TEG</tspan>
+<tspan x="1609" dy="16.875">login/support/lifecycle audits</tspan>
+</text>
+<line x1="340" y1="490" x2="365" y2="490" stroke="#1E5BB8" stroke-width="4" fill="none" opacity="1.0" marker-end="url(#arrow-blue)"/>
+<text x="352" y="474" font-size="11.5" font-weight="650" fill="#1E5BB8" text-anchor="middle" opacity="1.0">accès</text>
+<line x1="1015" y1="490" x2="1040" y2="490" stroke="#18A6A6" stroke-width="4" fill="none" opacity="1.0" marker-end="url(#arrow-teal)"/>
+<text x="1028" y="474" font-size="11.5" font-weight="650" fill="#0F766E" text-anchor="middle" opacity="1.0">appels</text>
+<line x1="1540" y1="490" x2="1565" y2="490" stroke="#16815D" stroke-width="4" fill="none" opacity="1.0" marker-end="url(#arrow-blue)"/>
+<text x="1552" y="474" font-size="11" font-weight="650" fill="#16815D" text-anchor="middle" opacity="1.0">lecture / écriture</text>
+<rect x="40" y="855" width="1840" height="270" rx="20" fill="#FFFFFF" stroke="#CBD8E5" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="72" cy="885" r="15" fill="#18A6A6" stroke="none" stroke-width="1.5"/>
+<text x="72" y="890" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">05</text>
+<text x="97" y="891" font-size="20" font-weight="750" fill="#19324A" text-anchor="start" opacity="1.0">FLUX MÉTIER DE BOUT EN BOUT</text>
+<line x1="97" y1="904" x2="1858" y2="904" stroke="#CBD8E5" stroke-width="1" fill="none" opacity="1.0"/>
+<rect x="67" y="940" width="228" height="130" rx="16" fill="#EAF2FF" stroke="#1E5BB8" stroke-width="1.5"/>
+<circle cx="95" cy="968" r="16" fill="#1E5BB8" stroke="none" stroke-width="1.5"/>
+<text x="95" y="973" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">1</text>
+<text x="119" y="971" font-size="16" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Fichier MCR</text>
+<text x="87" y="1003" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="87" dy="0">Chargement Excel</tspan>
+</text>
+<line x1="299" y1="1005" x2="318" y2="1005" stroke="#18A6A6" stroke-width="3" fill="none" opacity="1.0" marker-end="url(#arrow-teal)"/>
+<rect x="322" y="940" width="228" height="130" rx="16" fill="#E8F8F7" stroke="#18A6A6" stroke-width="1.5"/>
+<circle cx="350" cy="968" r="16" fill="#18A6A6" stroke="none" stroke-width="1.5"/>
+<text x="350" y="973" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">2</text>
+<text x="374" y="971" font-size="16" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Contrôles</text>
+<text x="342" y="1003" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="342" dy="0">Colonnes · dates ·</tspan>
+<tspan x="342" dy="16.875">doublons</tspan>
+</text>
+<line x1="554" y1="1005" x2="573" y2="1005" stroke="#18A6A6" stroke-width="3" fill="none" opacity="1.0" marker-end="url(#arrow-teal)"/>
+<rect x="577" y="940" width="228" height="130" rx="16" fill="#E9F8F1" stroke="#16815D" stroke-width="1.5"/>
+<circle cx="605" cy="968" r="16" fill="#16815D" stroke="none" stroke-width="1.5"/>
+<text x="605" y="973" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">3</text>
+<text x="629" y="971" font-size="16" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Persistance</text>
+<text x="597" y="1003" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="597" dy="0">Batch + lignes brutes</tspan>
+</text>
+<line x1="809" y1="1005" x2="828" y2="1005" stroke="#18A6A6" stroke-width="3" fill="none" opacity="1.0" marker-end="url(#arrow-teal)"/>
+<rect x="832" y="940" width="228" height="130" rx="16" fill="#FFF4E3" stroke="#B66A11" stroke-width="1.5"/>
+<circle cx="860" cy="968" r="16" fill="#B66A11" stroke="none" stroke-width="1.5"/>
+<text x="860" y="973" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">4</text>
+<text x="884" y="971" font-size="16" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Calculs</text>
+<text x="852" y="1003" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="852" dy="0">KPI · PAR · risques ·</tspan>
+<tspan x="852" dy="16.875">TAEG</tspan>
+</text>
+<line x1="1064" y1="1005" x2="1083" y2="1005" stroke="#18A6A6" stroke-width="3" fill="none" opacity="1.0" marker-end="url(#arrow-teal)"/>
+<rect x="1087" y="940" width="228" height="130" rx="16" fill="#F1EDFA" stroke="#7B61A8" stroke-width="1.5"/>
+<circle cx="1115" cy="968" r="16" fill="#7B61A8" stroke="none" stroke-width="1.5"/>
+<text x="1115" y="973" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">5</text>
+<text x="1139" y="971" font-size="16" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Planification</text>
+<text x="1107" y="1003" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="1107" dy="0">Priorités · visites ·</tspan>
+<tspan x="1107" dy="16.875">missions</tspan>
+</text>
+<line x1="1319" y1="1005" x2="1338" y2="1005" stroke="#18A6A6" stroke-width="3" fill="none" opacity="1.0" marker-end="url(#arrow-teal)"/>
+<rect x="1342" y="940" width="228" height="130" rx="16" fill="#EAF2FF" stroke="#1E5BB8" stroke-width="1.5"/>
+<circle cx="1370" cy="968" r="16" fill="#1E5BB8" stroke="none" stroke-width="1.5"/>
+<text x="1370" y="973" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">6</text>
+<text x="1394" y="971" font-size="16" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Restitution</text>
+<text x="1362" y="1003" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="1362" dy="0">Vues filtrées par</tspan>
+<tspan x="1362" dy="16.875">périmètre</tspan>
+</text>
+<line x1="1574" y1="1005" x2="1593" y2="1005" stroke="#18A6A6" stroke-width="3" fill="none" opacity="1.0" marker-end="url(#arrow-teal)"/>
+<rect x="1597" y="940" width="228" height="130" rx="16" fill="#E8F8F7" stroke="#18A6A6" stroke-width="1.5"/>
+<circle cx="1625" cy="968" r="16" fill="#18A6A6" stroke="none" stroke-width="1.5"/>
+<text x="1625" y="973" font-size="13" font-weight="750" fill="#FFFFFF" text-anchor="middle" opacity="1.0">7</text>
+<text x="1649" y="971" font-size="16" font-weight="700" fill="#19324A" text-anchor="start" opacity="1.0">Sorties</text>
+<text x="1617" y="1003" font-size="12.5" font-weight="450" fill="#60758A" text-anchor="start">
+<tspan x="1617" dy="0">Excel · PDF · DOCX ·</tspan>
+<tspan x="1617" dy="16.875">alertes</tspan>
+</text>
+<text x="67" y="1095" font-size="12" font-weight="750" fill="#19324A" text-anchor="start" opacity="1.0">LÉGENDE</text>
+<line x1="145" y1="1090" x2="205" y2="1090" stroke="#1E5BB8" stroke-width="3" fill="none" opacity="1.0" marker-end="url(#arrow-blue)"/>
+<text x="214" y="1095" font-size="11.5" font-weight="500" fill="#60758A" text-anchor="start" opacity="1.0">Interaction utilisateur / API</text>
+<line x1="430" y1="1090" x2="490" y2="1090" stroke="#18A6A6" stroke-width="3" fill="none" opacity="1.0" marker-end="url(#arrow-teal)"/>
+<text x="499" y="1095" font-size="11.5" font-weight="500" fill="#60758A" text-anchor="start" opacity="1.0">Flux de traitement</text>
+<line x1="665" y1="1090" x2="725" y2="1090" stroke="#8799AA" stroke-width="2" fill="none" opacity="1.0" marker-end="url(#arrow-gray)" stroke-dasharray="7 6"/>
+<text x="734" y="1095" font-size="11.5" font-weight="500" fill="#60758A" text-anchor="start" opacity="1.0">Intégration optionnelle</text>
+<text x="1848" y="1095" font-size="11.5" font-weight="500" fill="#60758A" text-anchor="end" opacity="1.0">SUPER_ADMIN contourne la visibilité globale, jamais les contrôles métier.</text>
+<line x1="48" y1="1152" x2="1872" y2="1152" stroke="#CBD8E5" stroke-width="1" fill="none" opacity="1.0"/>
+<text x="48" y="1180" font-size="12.5" font-weight="500" fill="#60758A" text-anchor="start" opacity="1.0">Source : dépôt Goal Flow analysé le 28/10/2026</text>
+<text x="1872" y="1180" font-size="12.5" font-weight="500" fill="#60758A" text-anchor="end" opacity="1.0">Architecture actuelle — sans données ni secrets</text>
+</svg>

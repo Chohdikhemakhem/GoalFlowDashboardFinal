@@ -1,0 +1,65 @@
+.env
+backend/.env
+*.db
+*.log
+__pycache__/
+*.pyc
+.venv/
+backend/.venv/
+frontend/node_modules/
+qa-playwright/node_modules/
+frontend/dist/
+tests/responsive-screenshots/
+outputs/
+qa_smoke_results.json
+qa_api_inventory.json
+qa-api-inventory.log
+qa-security-controls.log
+qa-playwright/*.log
+test-results/
+@'
+
+# Bases de données et sauvegardes
+*.dump
+*.sql
+*.backup
+*.bak
+*.sqlite
+*.sqlite3
+*.tar
+*.tar.gz
+
+# Secrets et certificats
+*.pem
+*.key
+*.p12
+*.pfx
+.env.*
+!.env.example
+!qa.env.example
+
+# Données professionnelles potentiellement confidentielles
+agent-mat.xlsx
+'@ | Add-Content .gitignore
+# Documents   v rifier avant publication publique
+/delegation.pdf
+/Ordre de mission V4.docx
+# Donn es MCR et fichiers contenant des donn es de cr dits
+/backend/20261006_MCR_LOAN.xlsx
+/backend/sample_data/*.xlsx
+
+# Ordres de mission et documents contenant des donn es personnelles
+/backend/data/mission_orders/
+# Documents générés à vérifier avant publication
+/docs/generated/
+/docs/reports/final/
+/docs/rapport_test_charge_multirole.md.pdf
+/docs/architecture/*.pdf
+/docs/architecture/*.png
+
+# Archives et polices à vérifier
+/backend/app/services/planning.zip
+/backend/app/assets/fonts/
+# Documents internes et personnels
+/delegation.pdf
+/Ordre de mission V4.docx

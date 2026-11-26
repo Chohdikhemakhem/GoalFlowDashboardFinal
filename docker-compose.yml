@@ -1,0 +1,90 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-microcred}
+      POSTGRES_USER: ${POSTGRES_USER:-microcred}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your environment}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-microcred} -d ${POSTGRES_DB:-microcred}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in your environment}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY in your environment}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      BONUS_MODULE_ACTIVE: ${BONUS_MODULE_ACTIVE:-false}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      PASSWORD_EXPIRY_DAYS: ${PASSWORD_EXPIRY_DAYS:-40}
+      BOOTSTRAP_SUPERADMIN_EMAIL: ${BOOTSTRAP_SUPERADMIN_EMAIL:-}
+      BOOTSTRAP_SUPERADMIN_PASSWORD: ${BOOTSTRAP_SUPERADMIN_PASSWORD:-}
+      BOOTSTRAP_SUPERADMIN_FULL_NAME: ${BOOTSTRAP_SUPERADMIN_FULL_NAME:-}
+      # A scheduler is a separately operated maintenance worker, never part of
+      # the normal API startup path.
+      PLANNING_SCHEDULER_ENABLED: ${PLANNING_SCHEDULER_ENABLED:-false}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_USE_TLS: ${SMTP_USE_TLS:-true}
+      SMTP_USE_SSL: ${SMTP_USE_SSL:-false}
+      SMTP_FROM: ${SMTP_FROM:-}
+      ALERT_EMAIL_OVERRIDE: ${ALERT_EMAIL_OVERRIDE:-chohdi.khemakhem@microcred.com.tn}
+      MISSION_ORDER_TEMPLATE_PATH: ${MISSION_ORDER_TEMPLATE_PATH:-/opt/microcred-reference/Ordre de mission V4.docx}
+      AGENT_MATRICULE_PATH: ${AGENT_MATRICULE_PATH:-/opt/microcred-reference/agent-mat.xlsx}
+      MISSION_ORDER_STORAGE_DIR: ${MISSION_ORDER_STORAGE_DIR:-/app/data/mission_orders}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - "./agent-mat.xlsx:/opt/microcred-reference/agent-mat.xlsx:ro"
+      - "./Ordre de mission V4.docx:/opt/microcred-reference/Ordre de mission V4.docx:ro"
+    depends_on:
+      db:
+        condition: service_healthy
+    # Never seed, migrate, normalize users, or generate Planning data as a
+    # side effect of starting the API. Those operations require an explicit,
+    # reviewed command in an approved environment.
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir /app/app --reload-exclude '*/__pycache__/*' --reload-exclude '*/.venv/*' --reload-exclude '*/node_modules/*' --reload-exclude '*/.git/*' --reload-exclude '*/data/*' --reload-exclude '*/logs/*'
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 60s
+
+  
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    environment:
+      VITE_API_BASE_URL: /api/v1
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - "127.0.0.1:18080:8080"
+    depends_on:
+      - db
+volumes:
+  pgdata:

@@ -1,0 +1,77 @@
+name: microcred-qa
+
+# This stack is intentionally separate from docker-compose.yml. QA_ENV_FILE
+# must point outside this checkout to a QA-only file; it must never be the
+# backend/.env used by another environment.
+x-qa-env-file: &qa-env-file
+  - ${QA_ENV_FILE:?Set QA_ENV_FILE to an external QA-only environment file}
+
+services:
+  qa-db:
+    image: postgres:16-alpine
+    env_file: *qa-env-file
+    environment:
+      POSTGRES_DB: microcred_qa
+      POSTGRES_USER: microcred_qa
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - microcred_qa_pgdata:/var/lib/postgresql/data
+    networks:
+      - microcred_qa_internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U microcred_qa -d microcred_qa"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  qa-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    env_file: *qa-env-file
+    environment:
+      ENVIRONMENT: qa
+      QA_MODE: "1"
+      PYTHONPATH: /app
+      CORS_ORIGINS: http://localhost:15173,http://127.0.0.1:15173
+      COOKIE_SECURE: "false"
+      PLANNING_SCHEDULER_ENABLED: "false"
+      BONUS_MODULE_ACTIVE: "true"
+      SMTP_HOST: ""
+      ALERT_EMAIL_OVERRIDE: ""
+      MISSION_ORDER_STORAGE_DIR: /tmp/microcred-qa-mission-orders
+    ports:
+      - "18000:8000"
+    networks:
+      microcred_qa_internal:
+        aliases:
+          - backend
+    depends_on:
+      qa-db:
+        condition: service_healthy
+    # The API only performs its read-only schema check. Seed, migration,
+    # initialization and scheduler execution are separate approved actions.
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+  qa-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    environment:
+      VITE_API_BASE_URL: /api/v1
+    ports:
+      - "15173:5173"
+    networks:
+      - microcred_qa_internal
+    depends_on:
+      - qa-backend
+
+volumes:
+  microcred_qa_pgdata:
+    name: microcred_qa_pgdata
+
+networks:
+  microcred_qa_internal:
+    name: microcred_qa_internal
+    internal: true

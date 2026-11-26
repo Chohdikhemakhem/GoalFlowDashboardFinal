@@ -1,0 +1,33 @@
+from pathlib import Path
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.lib.units import cm
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
+
+OUT = Path("outputs/qa_campaign_phase2_20261116/MicroCred_QA_Phase2_2026-11-16.pdf")
+OUT.parent.mkdir(parents=True, exist_ok=True)
+styles = getSampleStyleSheet()
+styles.add(ParagraphStyle(name="QTitle", parent=styles["Title"], fontName="Helvetica-Bold", fontSize=20, leading=24, textColor=colors.HexColor("#0B1B2B")))
+styles.add(ParagraphStyle(name="QH", parent=styles["Heading2"], fontName="Helvetica-Bold", fontSize=13, leading=16, textColor=colors.HexColor("#0B1B2B"), spaceBefore=9, spaceAfter=5))
+styles.add(ParagraphStyle(name="QB", parent=styles["BodyText"], fontName="Helvetica", fontSize=9.5, leading=13, textColor=colors.HexColor("#1F2937"), spaceAfter=6))
+styles.add(ParagraphStyle(name="QS", parent=styles["BodyText"], fontName="Helvetica", fontSize=8.2, leading=10, textColor=colors.HexColor("#334155")))
+def p(v, style="QS"): return Paragraph(str(v), styles[style])
+def footer(canvas, doc):
+    canvas.saveState(); canvas.setStrokeColor(colors.HexColor("#CBD5E1")); canvas.line(1.5*cm,1.15*cm,19.5*cm,1.15*cm)
+    canvas.setFillColor(colors.HexColor("#64748B")); canvas.setFont("Helvetica",8); canvas.drawString(1.5*cm,.75*cm,"MicroCred Goal Flow - QA Phase 2 isolée"); canvas.drawRightString(19.5*cm,.75*cm,f"Page {doc.page}"); canvas.restoreState()
+def table(rows, widths):
+    item = Table([[p(x) for x in row] for row in rows], colWidths=widths, repeatRows=1)
+    item.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),colors.HexColor("#0B1B2B")),("TEXTCOLOR",(0,0),(-1,0),colors.white),("FONTNAME",(0,0),(-1,0),"Helvetica-Bold"),("GRID",(0,0),(-1,-1),.35,colors.HexColor("#CBD5E1")),("VALIGN",(0,0),(-1,-1),"TOP"),("LEFTPADDING",(0,0),(-1,-1),6),("RIGHTPADDING",(0,0),(-1,-1),6),("TOPPADDING",(0,0),(-1,-1),6),("BOTTOMPADDING",(0,0),(-1,-1),6),("ROWBACKGROUNDS",(0,1),(-1,-1),[colors.white,colors.HexColor("#F8FAFC")])]))
+    return item
+story=[Paragraph("Rapport QA - Phase 2",styles["QTitle"]),Paragraph("MicroCred Goal Flow | 16 novembre 2026 | environnement isolé microcred_qa",styles["QB"])]
+story += [Paragraph("Décision",styles["QH"]), Paragraph("VALIDATION PARTIELLE. La navigation UI réelle et les lectures API ciblées ont été exécutées, mais les anomalies de sécurité ci-dessous et les scénarios métier de mutation/import/export non exécutés empêchent toute validation globale.",styles["QB"])]
+story += [table([["Contrôle","Résultat","Statut"],["Playwright Edge","8 rôles, menus visibles cliqués et six résolutions : 9/9","PASS"],["OpenAPI QA","176 opérations inventoriées ; 87 GET sans paramètres exécutés","PASS/PARTIAL"],["Sécurité","46 passés, 7 échecs, 74 avertissements","PARTIAL"],["Build frontend","Vite réussi ; avertissement bundle >500 kB","PASS"],["ScoreBreakdown","5 tests passés","PASS"]],[5*cm,9*cm,4*cm]),Spacer(1,8)]
+story += [Paragraph("Isolation",styles["QH"]),Paragraph("Les essais ont ciblé uniquement docker-compose.qa.yml : base microcred_qa, volume microcred_qa_pgdata, réseau microcred_qa_internal et ports 18000, 15173, 5432. Les données utilisées sont synthétiques. Aucun service, volume ou jeu de données normal n'a été réinitialisé ou supprimé.",styles["QB"])]
+story += [Paragraph("Anomalies confirmées",styles["QH"]), table([["ID","Constat","Impact"],["QA2-001","TAEG /periods répond 200 à AGENCY_MANAGER alors que le contrôle de sécurité attend 403.","Permission TAEG à examiner."],["QA2-002","Deux scénarios de création automatique GP obtiennent deux comptes au lieu d'un.","Risque de doublon GP."],["QA2-003","Le réimport CURRENT_STATE de test retourne 0 au lieu de 1.","Idempotence à confirmer."],["QA2-004","Suppression GP retourne 409 lifecycle, pas 200 attendu.","Contrat API/test à mettre en cohérence."],["QA2-005","Fixture métriques : principal_outstanding est transmis deux fois.","Scénario non exécutable."],["QA2-006","Audit GP : KeyError Pending GP.","Réponse ou fixture incomplète."],["QA2-007","Capture 390 px : panneaux/graphes visibles hors zone et légendes chevauchées.","Responsive mobile dégradé."]],[2.2*cm,10.5*cm,5.3*cm])]
+story += [PageBreak(),Paragraph("Preuves exécutées",styles["QH"]),Paragraph("Les captures Playwright, les traces de test et le résultat JSON sont conservés sous outputs/qa_campaign_20261116/playwright. Les huit profils QA ont ouvert l'application et parcouru tous les éléments de navigation qu'ils voyaient. Le scénario responsive a vérifié les six tailles 390x844, 430x932, 768x1024, 1024x768, 1366x768 et 1920x1080. La revue visuelle de la capture 390 px a toutefois identifié QA2-007 ; l'assertion technique de largeur seule ne remplace pas ce constat visuel.",styles["QB"])]
+story += [Paragraph("Couverture API",styles["QH"]),Paragraph("La matrice exportée dans le classeur associé contient les 176 opérations OpenAPI. 87 GET sans paramètre obligatoire ont été appelés anonymement puis avec la session SUPER_ADMIN QA : 86 retours anonymes 401, le healthcheck 200 ; 86 retours authentifiés 200 et une route 404. Les 89 autres opérations, notamment les écritures et chemins paramétrés, sont explicitement NOT RUN, non assimilées à un succès.",styles["QB"])]
+story += [Paragraph("Travaux non exécutés",styles["QH"]),table([["Domaine","État","Motif"],["Imports MCR/MCR_SAVING/SCHEDULE XLSX/CSV et rollback","NOT RUN","Scénarios mutateurs dédiés non lancés dans cette phase."],["Exports Excel/PDF/Word","NOT RUN","Contenu, filtres et droits non contrôlés de bout en bout."],["CRUD utilisateurs/objectifs/Planning/TAEG/TEG","NOT RUN","Écritures QA prévues mais non réalisées."],["89 endpoints API restants","NOT RUN","Écriture, identifiants ou paramètres exigent une matrice de données/scénarios."],["Validation mobile exhaustive","PARTIAL","Six captures créées, défaut visuel mobile confirmé."]],[7*cm,3*cm,8*cm])]
+story += [Paragraph("Conclusion",styles["QH"]),Paragraph("La QA Phase 2 améliore fortement la preuve disponible (navigateur réel, huit profils, matrice API et sécurité exécutée), mais ne valide pas l'application dans son ensemble. Les sept anomalies de la suite sécurité, le défaut responsive mobile et les cas NOT RUN doivent être traités ou testés avant décision de recette finale. Aucune correction métier n'a été effectuée pendant cette phase.",styles["QB"])]
+SimpleDocTemplate(str(OUT),pagesize=A4,rightMargin=1.5*cm,leftMargin=1.5*cm,topMargin=1.3*cm,bottomMargin=1.5*cm).build(story,onFirstPage=footer,onLaterPages=footer)
+print(OUT)

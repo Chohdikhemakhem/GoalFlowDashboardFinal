@@ -1,0 +1,30 @@
+%% MicroCred Goal Flow — architecture technique (source alternative Mermaid)
+flowchart LR
+  U[Navigateur utilisateur]
+  subgraph F[Frontend]
+    REACT[React 19.2.6]
+    VITE[Vite 8.0.12]
+    FETCH[Fetch · cookies · refresh]
+    CHARTS[Recharts · Lucide]
+  end
+  subgraph B[Backend FastAPI 0.136.3 / Python 3.12]
+    API[API /api/v1 · routers]
+    SCHEMA[Pydantic 2.10 · dépendances]
+    SERVICES[Services métier]
+    ORM[SQLAlchemy 2.0.36 · psycopg]
+    JOB[Scheduler Planning · SMTP optionnel]
+    FILES[pandas · openpyxl · ReportLab · python-docx]
+  end
+  subgraph DB[PostgreSQL 16]
+    ID[Identités & audits]
+    MCR[Imports · loans_raw · daily_metrics]
+    PLAN[Planning · missions · alertes]
+    ANALYSE[Restructurés · TAEG/TEG · objectifs]
+  end
+  EXT[Excel entrant / Excel-PDF-DOCX sortant]
+  SMTP[SMTP optionnel]
+  U -->|HTTP/HTTPS| REACT
+  REACT --> FETCH -->|JSON /api/v1| API
+  API --> SCHEMA --> SERVICES --> ORM --> DB
+  SERVICES --> FILES --> EXT
+  JOB -.-> SMTP

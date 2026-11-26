@@ -1,0 +1,39 @@
+%% MicroCred Goal Flow — architecture logique (source alternative Mermaid)
+flowchart LR
+  subgraph A[Acteurs et périmètres]
+    SA[SUPER_ADMIN / ADMIN / Comité]
+    RR[Responsables régionaux Nord / Sud]
+    AM[Chef d'agence]
+    GP[Gestionnaire de portefeuille]
+    SU[SUPPORT]
+  end
+  subgraph UI[Modules fonctionnels]
+    DASH[Dashboard & KPI]
+    IMP[Importation MCR]
+    USERS[Utilisateurs & GP actifs]
+    RES[Restructurés / consolidés / Orpheline]
+    PLAN[Planning · visites · ordres de mission]
+    OBJ[Objectifs · baisse PAR]
+    TAEG[TAEG · simulateur TEG]
+    REP[Rapports & exports]
+  end
+  subgraph S[Services métier]
+    AUTH[Identité · RBAC · périmètres]
+    IMPORT[Validation · imports · réconciliation]
+    KPI[KPI · PAR · risque · objectifs]
+    PLANS[Planning · scoring · scheduler · alertes]
+    AGENTS[GP actifs · lifecycle · matricules]
+    REPORT[Excel · PDF · DOCX]
+  end
+  subgraph D[Données]
+    IDENT[Utilisateurs · agents · agences]
+    MCR[Lots · loans_raw · snapshots · metrics]
+    PILOT[Objectifs · règles · audits]
+    PDATA[Planning · actions · missions]
+  end
+  A --> UI --> S --> D
+  IMP --> IMPORT --> MCR
+  DASH --> KPI --> MCR
+  PLAN --> PLANS --> PDATA
+  USERS --> AGENTS --> IDENT
+  REP --> REPORT

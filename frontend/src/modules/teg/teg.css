@@ -1,0 +1,276 @@
+/* Simulateur TEG — charte MicroCred : pétrole 0E4F5E, sarcelle 1791A5, vert 7AB648
+   CSS totalement isolé : toutes les règles sont scopées sous .teg-root
+   et toutes les variables sont préfixées --teg- pour ne jamais toucher au global.
+
+   Réglages
+   --------
+   Toute la taille du module se pilote depuis le bloc .teg-root ci-dessous :
+   --teg-fs-base (taille de texte de référence), --teg-gap, --teg-radius, --teg-card-pad,
+   --teg-field-h, ... Les media queries en fin de fichier ne font qu'adapter la mise en page. */
+
+.teg-root {
+  min-width: 0;
+  width: 100%;
+
+  /* ---- couleurs (inchangées) */
+  --teg-bg: #f4f7f8;
+  --teg-surface: #fff;
+  --teg-text: #14262b;
+  --teg-muted: #5a6b70;
+  --teg-border: #d6e0e3;
+  --teg-primary: #0e4f5e;
+  --teg-accent: #1791a5;
+  --teg-ok: #3e8e41;
+  --teg-warn: #b26b00;
+  --teg-crit: #c0392b;
+  --teg-ok-bg: #eaf5ea;
+  --teg-warn-bg: #fdf3e2;
+  --teg-crit-bg: #fbeceb;
+  --teg-eq-bg: #eef5f7;
+  --teg-row-alt: #f5f9fa;   /* lignes alternées du tableau */
+  --teg-row-tot: #e6eff2;   /* ligne de total */
+
+  /* ---- échelle typographique : un seul curseur, --teg-fs-base */
+  --teg-fs-base: 16px;
+  --teg-fs-label: var(--teg-fs-base);                        /* libellés de champs */
+  --teg-fs-hint: calc(var(--teg-fs-base) - 2px);             /* aides et notes */
+  --teg-fs-table: calc(var(--teg-fs-base) - 1px);            /* tableau d'amortissement */
+  --teg-fs-eq: calc(var(--teg-fs-base) - 2px);
+  --teg-fs-card-title: calc(var(--teg-fs-base) + 5px);       /* titres de cartes */
+  --teg-fs-page-title: calc(var(--teg-fs-base) * 2 - 1px);   /* titre de page */
+  --teg-fs-result: calc(var(--teg-fs-base) * 3 + 4px);       /* TEG affiché en grand */
+  --teg-lh: 1.5;
+
+  /* ---- gabarits */
+  --teg-gap: 22px;          /* entre champs, entre cartes */
+  --teg-gap-sm: 10px;
+  --teg-kv-gap: 11px;       /* espacement vertical des lignes du détail */
+  --teg-card-pad: 26px;
+  --teg-page-pad: 0px;      /* le conteneur .content de Goal Flow gère déjà la marge */
+  --teg-field-h: 47px;      /* hauteur des champs */
+  --teg-field-px: 14px;     /* padding horizontal des champs */
+  --teg-control: 20px;      /* radio / case à cocher */
+  --teg-radius: 10px;
+  --teg-radius-sm: 8px;
+  --teg-row-min: 240px;     /* largeur minimale d'une colonne de champs */
+
+  color-scheme: light;
+  background: var(--teg-bg);
+  color: var(--teg-text);
+  font-family: Calibri, "Segoe UI", system-ui, sans-serif;
+  font-size: var(--teg-fs-base);
+  line-height: var(--teg-lh);
+}
+
+.teg-root,
+.teg-root * {
+  box-sizing: border-box;
+}
+
+@media (prefers-color-scheme: dark) {
+  .teg-root {
+    --teg-bg: #0b1c21;
+    --teg-surface: #102a31;
+    --teg-text: #e3eef0;
+    --teg-muted: #9ab1b6;
+    --teg-border: #23434b;
+    --teg-primary: #7fc6d3;
+    --teg-accent: #4fb8c9;
+    --teg-ok: #8fd18f;
+    --teg-warn: #f0b75a;
+    --teg-crit: #ff8a7d;
+    --teg-ok-bg: #16331d;
+    --teg-warn-bg: #3a2b10;
+    --teg-crit-bg: #3d1a17;
+    --teg-eq-bg: #15343c;
+    --teg-row-alt: #14303a;
+    --teg-row-tot: #1b3f4a;
+    color-scheme: dark;
+  }
+}
+
+/* ------------------------------------------------------------------ structure : pleine largeur utile */
+.teg-root .page { width: 100%; max-width: none; margin: 0; padding: var(--teg-page-pad); display: flex; flex-direction: column; gap: var(--teg-gap); }
+.teg-root header { display: flex; align-items: center; gap: var(--teg-gap); border-bottom: 3px solid var(--teg-accent); padding-bottom: var(--teg-gap-sm); }
+.teg-root header img { height: 52px; }
+.teg-root h1 { margin: 0; font-size: var(--teg-fs-page-title); line-height: 1.2; color: var(--teg-primary); }
+.teg-root header p { margin: 6px 0 0; color: var(--teg-muted); font-size: var(--teg-fs-hint); }
+
+/* Deux colonnes sur grand écran : formulaire ~55 % / résultat ~45 %. */
+.teg-root .grid2 { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); gap: var(--teg-gap); align-items: start; }
+
+/* ------------------------------------------------------------------ cartes */
+.teg-root .card { background: var(--teg-surface); border: 1px solid var(--teg-border); border-radius: var(--teg-radius); padding: var(--teg-card-pad); min-width: 0; }
+.teg-root .card-h { margin-bottom: 14px; }
+.teg-root .card-h h2 { display: block; }
+.teg-root .card-h p { margin: 6px 0 0; color: var(--teg-muted); font-size: var(--teg-fs-hint); }
+.teg-root h2 { margin: 0; font-size: var(--teg-fs-card-title); line-height: 1.25; color: var(--teg-primary); display: inline; }
+
+/* ------------------------------------------------------------------ champs */
+.teg-root .fg { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--teg-row-min), 1fr)); gap: var(--teg-gap); }
+.teg-root .f { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: var(--teg-fs-label); font-weight: 600; }
+/* Les champs texte : on neutralise explicitement le style global input/select de Goal Flow. */
+.teg-root .f input:not([type="radio"]):not([type="checkbox"]),
+.teg-root .f select {
+  font-family: inherit;
+  font-size: var(--teg-fs-base);
+  font-weight: 400;
+  line-height: 1.35;
+  width: 100%;
+  height: var(--teg-field-h);
+  min-height: var(--teg-field-h);
+  padding: 0 var(--teg-field-px);
+  border: 1px solid var(--teg-border);
+  border-radius: var(--teg-radius-sm);
+  background: var(--teg-surface);
+  color: var(--teg-text);
+}
+/* appearance natif conservé : le sélecteur de date et la flèche du select restent utilisables au clic. */
+.teg-root .f input[type="date"] { padding: 0 10px; }
+.teg-root .f input:hover:not(:disabled), .teg-root .f select:hover:not(:disabled) { border-color: var(--teg-accent); }
+.teg-root .f input:focus, .teg-root .f select:focus {
+  border-color: var(--teg-accent);
+  outline: 3px solid var(--teg-accent);
+  outline-offset: 1px;
+}
+.teg-root .f input:disabled { opacity: .7; cursor: not-allowed; background: var(--teg-bg); }
+.teg-root button:focus-visible, .teg-root summary:focus-visible { outline: 3px solid var(--teg-accent); outline-offset: 2px; }
+.teg-root .h { font-weight: 400; font-size: var(--teg-fs-hint); line-height: 1.4; color: var(--teg-muted); overflow-wrap: anywhere; }
+
+/* ------------------------------------------------------------------ radios et cases à cocher
+   Le style global input { min-height: 40px; padding; border } de Goal Flow déformait les radios :
+   on leur impose une taille de contrôle normale, sans bordure ni remplissage. */
+.teg-root .f input[type="radio"],
+.teg-root .f input[type="checkbox"] {
+  appearance: auto;
+  -webkit-appearance: auto;
+  flex: 0 0 auto;
+  width: var(--teg-control);
+  height: var(--teg-control);
+  min-width: var(--teg-control);
+  min-height: var(--teg-control);
+  max-width: var(--teg-control);
+  max-height: var(--teg-control);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  accent-color: var(--teg-primary);
+  cursor: pointer;
+}
+.teg-root .radio { border: 0; padding: 0; margin: 0; }
+.teg-root .radio legend { padding: 0; margin-bottom: 6px; font-size: var(--teg-fs-label); font-weight: 600; }
+/* Boîte des deux options, alignée sur la hauteur et la bordure des autres champs. */
+.teg-root .radio .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  margin-top: 0;
+  min-height: var(--teg-field-h);
+  padding: 0 var(--teg-field-px);
+  border: 1px solid var(--teg-border);
+  border-radius: var(--teg-radius-sm);
+  background: var(--teg-surface);
+}
+.teg-root .radio .row label,
+.teg-root .check {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--teg-fs-base);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.teg-root .check { font-weight: 600; min-height: var(--teg-field-h); }
+
+/* ------------------------------------------------------------------ résultat */
+.teg-root .big { font-size: var(--teg-fs-result); line-height: 1.05; font-weight: 700; color: var(--teg-primary); font-variant-numeric: tabular-nums; }
+.teg-root .t-ok { color: var(--teg-ok); } .teg-root .t-crit { color: var(--teg-crit); }
+.teg-root .small { font-size: var(--teg-fs-hint); }
+.teg-root .muted { color: var(--teg-muted); }
+.teg-root .banner { border-radius: var(--teg-radius-sm); padding: 15px 16px; margin: 12px 0; border-left: 5px solid; font-size: var(--teg-fs-base); }
+.teg-root .banner.ok { background: var(--teg-ok-bg); border-color: var(--teg-ok); }
+.teg-root .banner.warn { background: var(--teg-warn-bg); border-color: var(--teg-warn); }
+.teg-root .banner.crit { background: var(--teg-crit-bg); border-color: var(--teg-crit); }
+.teg-root .kv { display: grid; grid-template-columns: 1fr auto; gap: var(--teg-kv-gap) 20px; margin: 20px 0; font-size: var(--teg-fs-base); }
+.teg-root .kv dt { color: var(--teg-muted); }
+.teg-root .kv dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.teg-root .eq { background: var(--teg-eq-bg); border-radius: var(--teg-radius-sm); padding: 14px 16px; font-family: Consolas, monospace; font-size: var(--teg-fs-eq); line-height: 1.5; overflow-x: auto; }
+.teg-root .empty { color: var(--teg-muted); padding: 32px 0; text-align: center; }
+.teg-root .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--teg-gap); margin-top: 16px; }
+
+/* ------------------------------------------------------------------ tableau d'amortissement */
+.teg-root .tw { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+/* min-width: 100% neutralise le min-width: 1320 px global de Goal Flow. */
+.teg-root table { width: 100%; min-width: 100%; border-collapse: collapse; font-size: var(--teg-fs-table); }
+.teg-root th, .teg-root td { padding: 11px 12px; border-bottom: 1px solid var(--teg-border); text-align: left; vertical-align: top; }
+.teg-root th { position: sticky; top: 0; z-index: 2; background: var(--teg-primary); color: #fff; font-weight: 600; white-space: nowrap; }
+.teg-root thead th:first-child { border-top-left-radius: var(--teg-radius-sm); }
+.teg-root thead th:last-child { border-top-right-radius: var(--teg-radius-sm); }
+@media (prefers-color-scheme: dark) { .teg-root th { color: #0b1c21; } }
+.teg-root tbody tr:nth-child(even) td { background: var(--teg-row-alt); }
+.teg-root .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.teg-root tr.tot td { font-weight: 700; font-size: var(--teg-fs-base); background: var(--teg-row-tot); border-top: 2px solid var(--teg-primary); }
+
+/* ------------------------------------------------------------------ règles métier et pied de page */
+.teg-root details summary { cursor: pointer; list-style-position: inside; font-size: var(--teg-fs-card-title); color: var(--teg-primary); }
+.teg-root details[open] summary { margin-bottom: 20px; }
+.teg-root button { font-family: inherit; font-size: var(--teg-fs-base); font-weight: 600; background: var(--teg-primary); color: var(--teg-surface); border: 0; border-radius: var(--teg-radius-sm); padding: 12px 22px; cursor: pointer; min-height: var(--teg-field-h); }
+.teg-root button:hover:not(:disabled) { filter: brightness(1.12); }
+.teg-root button:disabled { opacity: .65; cursor: default; }
+.teg-root footer { text-align: center; color: var(--teg-muted); font-size: var(--teg-fs-hint); padding: 8px 0 16px; letter-spacing: .04em; }
+
+/* ------------------------------------------------------------------ grand écran : carte résultat collante */
+@media (min-width: 1100px) {
+  .teg-root .card-res {
+    position: sticky;
+    top: 16px;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+  }
+}
+
+/* ------------------------------------------------------------------ tactile */
+@media (pointer: coarse) {
+  .teg-root .f input:not([type="radio"]):not([type="checkbox"]),
+  .teg-root .f select { min-height: 48px; }
+  .teg-root button { min-height: 48px; }
+}
+
+/* ------------------------------------------------------------------ tablette et mobile */
+@media (max-width: 1100px) {
+  /* Une seule colonne : formulaire, puis résultat, puis calendrier. */
+  .teg-root .grid2 { grid-template-columns: minmax(0, 1fr); }
+  .teg-root .card-res { position: static; max-height: none; overflow-y: visible; }
+  .teg-root table { min-width: 860px; }
+}
+
+@media (max-width: 768px) {
+  .teg-root .card { padding: 22px; }
+  .teg-root { --teg-gap: 20px; }
+}
+
+@media (max-width: 768px) {
+  .teg-root {
+    --teg-card-pad: 18px;
+    --teg-gap: 16px;
+    --teg-row-min: 100%;
+    --teg-fs-page-title: calc(var(--teg-fs-base) * 1.5);
+  }
+  .teg-root .card { padding: var(--teg-card-pad); border-radius: var(--teg-radius-sm); }
+  .teg-root .fg { grid-template-columns: minmax(0, 1fr); }
+  .teg-root .radio .row { flex-direction: column; align-items: flex-start; gap: 4px; padding: 8px var(--teg-field-px); }
+  .teg-root .big { font-size: calc(var(--teg-fs-base) * 2.25); }
+  .teg-root .kv { grid-template-columns: minmax(0, 1fr); gap: 2px 0; }
+  .teg-root .kv dt { margin-top: 10px; }
+  .teg-root .kv dd { text-align: left; }
+  .teg-root .row { gap: 12px; }
+  .teg-root table { min-width: 720px; font-size: calc(var(--teg-fs-base) - 2px); }
+  .teg-root th, .teg-root td { padding: 9px 10px; }
+}

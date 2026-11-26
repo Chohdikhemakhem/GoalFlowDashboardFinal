@@ -1,0 +1,12 @@
+# Recovery wiring for the validated historical Goal Flow database.
+# Docker Compose loads this file automatically with docker-compose.yml.
+services:
+  db:
+    # PostgreSQL remains reachable by other services at db:5432, but is not
+    # published on the Windows host.
+    ports: !reset []
+
+volumes:
+  pgdata:
+    external: true
+    name: goalflow-dashboard_pgdata_recovery_20261126

@@ -1,0 +1,1431 @@
+{
+  "source": "delegation.pdf",
+  "source_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "reference_version": "delegation.pdf-verified-2026-10-14",
+  "governorates": [
+    {
+      "code": 1,
+      "label": "MONASTIR"
+    },
+    {
+      "code": 2,
+      "label": "ARIANA"
+    },
+    {
+      "code": 3,
+      "label": "BEJA"
+    },
+    {
+      "code": 4,
+      "label": "BEN AROUS"
+    },
+    {
+      "code": 5,
+      "label": "BIZERTE"
+    },
+    {
+      "code": 6,
+      "label": "GABES"
+    },
+    {
+      "code": 7,
+      "label": "GAFSA"
+    },
+    {
+      "code": 8,
+      "label": "JENDOUBA"
+    },
+    {
+      "code": 9,
+      "label": "KAIROUAN"
+    },
+    {
+      "code": 10,
+      "label": "SIDI BOUZID"
+    },
+    {
+      "code": 11,
+      "label": "KASSERINE"
+    },
+    {
+      "code": 12,
+      "label": "KEBILI"
+    },
+    {
+      "code": 13,
+      "label": "KEF"
+    },
+    {
+      "code": 14,
+      "label": "MAHDIA"
+    },
+    {
+      "code": 15,
+      "label": "MANNOUBA"
+    },
+    {
+      "code": 16,
+      "label": "MEDENINE"
+    },
+    {
+      "code": 17,
+      "label": "NABEUL"
+    },
+    {
+      "code": 18,
+      "label": "SFAX"
+    },
+    {
+      "code": 19,
+      "label": "SILIANA"
+    },
+    {
+      "code": 20,
+      "label": "SOUSSE"
+    },
+    {
+      "code": 21,
+      "label": "TATAOUINE"
+    },
+    {
+      "code": 22,
+      "label": "TOZEUR"
+    },
+    {
+      "code": 23,
+      "label": "TUNIS"
+    },
+    {
+      "code": 24,
+      "label": "ZAGHOUAN"
+    },
+    {
+      "code": 99,
+      "label": "ETRANGER"
+    }
+  ],
+  "delegations": [
+    {
+      "code": 1,
+      "governorate_code": 2,
+      "label": "ARIANA"
+    },
+    {
+      "code": 2,
+      "governorate_code": 2,
+      "label": "MNIHLA"
+    },
+    {
+      "code": 3,
+      "governorate_code": 2,
+      "label": "ETTADHAMEN"
+    },
+    {
+      "code": 4,
+      "governorate_code": 2,
+      "label": "RAOUED"
+    },
+    {
+      "code": 5,
+      "governorate_code": 2,
+      "label": "SIDI THABET"
+    },
+    {
+      "code": 6,
+      "governorate_code": 2,
+      "label": "LA SOUKRA"
+    },
+    {
+      "code": 7,
+      "governorate_code": 2,
+      "label": "KALAAT LANDLOUS"
+    },
+    {
+      "code": 8,
+      "governorate_code": 3,
+      "label": "MEJEZ EL BAB"
+    },
+    {
+      "code": 9,
+      "governorate_code": 3,
+      "label": "NEFZA"
+    },
+    {
+      "code": 10,
+      "governorate_code": 3,
+      "label": "BEJA SUD"
+    },
+    {
+      "code": 11,
+      "governorate_code": 3,
+      "label": "BEJA NORD"
+    },
+    {
+      "code": 12,
+      "governorate_code": 3,
+      "label": "TEBOURSOUK"
+    },
+    {
+      "code": 13,
+      "governorate_code": 3,
+      "label": "THIBAR"
+    },
+    {
+      "code": 14,
+      "governorate_code": 3,
+      "label": "TESTOUR"
+    },
+    {
+      "code": 15,
+      "governorate_code": 3,
+      "label": "GOUBELLAT"
+    },
+    {
+      "code": 16,
+      "governorate_code": 3,
+      "label": "AMDOUN"
+    },
+    {
+      "code": 17,
+      "governorate_code": 4,
+      "label": "MORNAG"
+    },
+    {
+      "code": 18,
+      "governorate_code": 4,
+      "label": "MEGRINE"
+    },
+    {
+      "code": 19,
+      "governorate_code": 4,
+      "label": "MOHAMADIA"
+    },
+    {
+      "code": 20,
+      "governorate_code": 4,
+      "label": "NOUVELLE MEDINA"
+    },
+    {
+      "code": 21,
+      "governorate_code": 4,
+      "label": "EL MOUROUJ"
+    },
+    {
+      "code": 22,
+      "governorate_code": 4,
+      "label": "EZZAHRA"
+    },
+    {
+      "code": 23,
+      "governorate_code": 4,
+      "label": "BEN AROUS"
+    },
+    {
+      "code": 24,
+      "governorate_code": 4,
+      "label": "BOU MHEL"
+    },
+    {
+      "code": 25,
+      "governorate_code": 4,
+      "label": "HAMMAM LIF"
+    },
+    {
+      "code": 26,
+      "governorate_code": 4,
+      "label": "HAMMAM CHATT"
+    },
+    {
+      "code": 27,
+      "governorate_code": 4,
+      "label": "RADES"
+    },
+    {
+      "code": 28,
+      "governorate_code": 4,
+      "label": "FOUCHANA"
+    },
+    {
+      "code": 29,
+      "governorate_code": 1,
+      "label": "MONASTIR"
+    },
+    {
+      "code": 30,
+      "governorate_code": 1,
+      "label": "OUERDANINE"
+    },
+    {
+      "code": 31,
+      "governorate_code": 1,
+      "label": "MOKNINE"
+    },
+    {
+      "code": 32,
+      "governorate_code": 1,
+      "label": "BEKALTA"
+    },
+    {
+      "code": 33,
+      "governorate_code": 1,
+      "label": "SAHLINE"
+    },
+    {
+      "code": 34,
+      "governorate_code": 1,
+      "label": "BEMBLA"
+    },
+    {
+      "code": 35,
+      "governorate_code": 1,
+      "label": "BENI HASSEN"
+    },
+    {
+      "code": 36,
+      "governorate_code": 1,
+      "label": "JEMMAL"
+    },
+    {
+      "code": 37,
+      "governorate_code": 1,
+      "label": "TEBOULBA"
+    },
+    {
+      "code": 38,
+      "governorate_code": 1,
+      "label": "SAYADA LAMTA BOUHJAR"
+    },
+    {
+      "code": 39,
+      "governorate_code": 1,
+      "label": "ZERAMDINE"
+    },
+    {
+      "code": 40,
+      "governorate_code": 1,
+      "label": "KSIBET EL MEDIOUNI"
+    },
+    {
+      "code": 41,
+      "governorate_code": 1,
+      "label": "KSAR HELAL"
+    },
+    {
+      "code": 42,
+      "governorate_code": 5,
+      "label": "UTIQUE"
+    },
+    {
+      "code": 43,
+      "governorate_code": 5,
+      "label": "MENZEL BOURGUIBA"
+    },
+    {
+      "code": 44,
+      "governorate_code": 5,
+      "label": "MENZEL JEMIL"
+    },
+    {
+      "code": 45,
+      "governorate_code": 5,
+      "label": "MATEUR"
+    },
+    {
+      "code": 46,
+      "governorate_code": 5,
+      "label": "EL ALIA"
+    },
+    {
+      "code": 47,
+      "governorate_code": 5,
+      "label": "BIZERTE SUD"
+    },
+    {
+      "code": 48,
+      "governorate_code": 5,
+      "label": "BIZERTE NORD"
+    },
+    {
+      "code": 49,
+      "governorate_code": 5,
+      "label": "TINJA"
+    },
+    {
+      "code": 50,
+      "governorate_code": 5,
+      "label": "JOUMINE"
+    },
+    {
+      "code": 51,
+      "governorate_code": 5,
+      "label": "JARZOUNA"
+    },
+    {
+      "code": 52,
+      "governorate_code": 5,
+      "label": "RAS JEBEL"
+    },
+    {
+      "code": 53,
+      "governorate_code": 5,
+      "label": "SEJNANE"
+    },
+    {
+      "code": 54,
+      "governorate_code": 5,
+      "label": "GHAR EL MELH"
+    },
+    {
+      "code": 55,
+      "governorate_code": 5,
+      "label": "GHEZALA"
+    },
+    {
+      "code": 56,
+      "governorate_code": 6,
+      "label": "MENZEL HABIB"
+    },
+    {
+      "code": 57,
+      "governorate_code": 6,
+      "label": "MARETH"
+    },
+    {
+      "code": 58,
+      "governorate_code": 6,
+      "label": "MATMATA"
+    },
+    {
+      "code": 59,
+      "governorate_code": 6,
+      "label": "NOUVELLE MATMATA"
+    },
+    {
+      "code": 60,
+      "governorate_code": 6,
+      "label": "EL METOUIA"
+    },
+    {
+      "code": 61,
+      "governorate_code": 6,
+      "label": "EL HAMMA"
+    },
+    {
+      "code": 62,
+      "governorate_code": 6,
+      "label": "GABES EST"
+    },
+    {
+      "code": 63,
+      "governorate_code": 6,
+      "label": "GABES OUEST"
+    },
+    {
+      "code": 64,
+      "governorate_code": 6,
+      "label": "GHANNOUCHE"
+    },
+    {
+      "code": 65,
+      "governorate_code": 7,
+      "label": "GAFSA SUD"
+    },
+    {
+      "code": 66,
+      "governorate_code": 7,
+      "label": "SIDI AICH"
+    },
+    {
+      "code": 67,
+      "governorate_code": 7,
+      "label": "BELKHIR"
+    },
+    {
+      "code": 68,
+      "governorate_code": 7,
+      "label": "EL KSAR"
+    },
+    {
+      "code": 69,
+      "governorate_code": 7,
+      "label": "EL GUETTAR"
+    },
+    {
+      "code": 70,
+      "governorate_code": 7,
+      "label": "SNED"
+    },
+    {
+      "code": 71,
+      "governorate_code": 7,
+      "label": "REDEYEF"
+    },
+    {
+      "code": 72,
+      "governorate_code": 7,
+      "label": "EL MDHILLA"
+    },
+    {
+      "code": 73,
+      "governorate_code": 7,
+      "label": "METLAOUI"
+    },
+    {
+      "code": 74,
+      "governorate_code": 7,
+      "label": "MOULARES"
+    },
+    {
+      "code": 75,
+      "governorate_code": 7,
+      "label": "GAFSA NORD"
+    },
+    {
+      "code": 76,
+      "governorate_code": 8,
+      "label": "AIN DRAHAM"
+    },
+    {
+      "code": 77,
+      "governorate_code": 8,
+      "label": "GHARDIMAOU"
+    },
+    {
+      "code": 78,
+      "governorate_code": 8,
+      "label": "TABARKA"
+    },
+    {
+      "code": 79,
+      "governorate_code": 8,
+      "label": "JENDOUBA NORD"
+    },
+    {
+      "code": 80,
+      "governorate_code": 8,
+      "label": "JENDOUBA"
+    },
+    {
+      "code": 81,
+      "governorate_code": 8,
+      "label": "BALTA"
+    },
+    {
+      "code": 82,
+      "governorate_code": 8,
+      "label": "BOU SALEM"
+    },
+    {
+      "code": 83,
+      "governorate_code": 8,
+      "label": "OUED MLIZ"
+    },
+    {
+      "code": 84,
+      "governorate_code": 8,
+      "label": "FERNANA"
+    },
+    {
+      "code": 85,
+      "governorate_code": 9,
+      "label": "MENZEL MHIRI"
+    },
+    {
+      "code": 86,
+      "governorate_code": 9,
+      "label": "NASRALLAH"
+    },
+    {
+      "code": 87,
+      "governorate_code": 9,
+      "label": "OUESLATIA"
+    },
+    {
+      "code": 88,
+      "governorate_code": 9,
+      "label": "SBIKHA"
+    },
+    {
+      "code": 89,
+      "governorate_code": 9,
+      "label": "CHEBIKA"
+    },
+    {
+      "code": 90,
+      "governorate_code": 9,
+      "label": "CHERARDA"
+    },
+    {
+      "code": 91,
+      "governorate_code": 9,
+      "label": "KAIROUAN SUD"
+    },
+    {
+      "code": 92,
+      "governorate_code": 9,
+      "label": "KAIROUAN NORD"
+    },
+    {
+      "code": 93,
+      "governorate_code": 9,
+      "label": "EL ALA"
+    },
+    {
+      "code": 94,
+      "governorate_code": 9,
+      "label": "BOU HAJLA"
+    },
+    {
+      "code": 95,
+      "governorate_code": 9,
+      "label": "HAJEB EL AYOUN"
+    },
+    {
+      "code": 96,
+      "governorate_code": 9,
+      "label": "HAFFOUZ"
+    },
+    {
+      "code": 97,
+      "governorate_code": 10,
+      "label": "OULED HAFFOUZ"
+    },
+    {
+      "code": 98,
+      "governorate_code": 10,
+      "label": "MENZEL BOUZAIENE"
+    },
+    {
+      "code": 99,
+      "governorate_code": 10,
+      "label": "MEZZOUNA"
+    },
+    {
+      "code": 100,
+      "governorate_code": 10,
+      "label": "MAKNASSY"
+    },
+    {
+      "code": 101,
+      "governorate_code": 10,
+      "label": "REGUEB"
+    },
+    {
+      "code": 102,
+      "governorate_code": 10,
+      "label": "SOUK JEDID"
+    },
+    {
+      "code": 103,
+      "governorate_code": 10,
+      "label": "CEBBALA"
+    },
+    {
+      "code": 104,
+      "governorate_code": 10,
+      "label": "BEN OUN"
+    },
+    {
+      "code": 105,
+      "governorate_code": 10,
+      "label": "BIR EL HAFFEY"
+    },
+    {
+      "code": 106,
+      "governorate_code": 10,
+      "label": "JILMA"
+    },
+    {
+      "code": 107,
+      "governorate_code": 10,
+      "label": "SIDI BOUZID EST"
+    },
+    {
+      "code": 108,
+      "governorate_code": 10,
+      "label": "SIDI BOUZID OUEST"
+    },
+    {
+      "code": 109,
+      "governorate_code": 11,
+      "label": "MAJEN BEL ABBES"
+    },
+    {
+      "code": 110,
+      "governorate_code": 11,
+      "label": "EZZOUHOUR"
+    },
+    {
+      "code": 111,
+      "governorate_code": 11,
+      "label": "KASSERINE SUD"
+    },
+    {
+      "code": 112,
+      "governorate_code": 11,
+      "label": "KASSERINE NORD"
+    },
+    {
+      "code": 113,
+      "governorate_code": 11,
+      "label": "EL AYOUN"
+    },
+    {
+      "code": 114,
+      "governorate_code": 11,
+      "label": "THALA"
+    },
+    {
+      "code": 115,
+      "governorate_code": 11,
+      "label": "JEDILIANE"
+    },
+    {
+      "code": 116,
+      "governorate_code": 11,
+      "label": "HAIDRA"
+    },
+    {
+      "code": 117,
+      "governorate_code": 11,
+      "label": "HASSI EL FRID"
+    },
+    {
+      "code": 118,
+      "governorate_code": 11,
+      "label": "SBIBA"
+    },
+    {
+      "code": 119,
+      "governorate_code": 11,
+      "label": "SBEITLA"
+    },
+    {
+      "code": 120,
+      "governorate_code": 11,
+      "label": "FOUSSANA"
+    },
+    {
+      "code": 121,
+      "governorate_code": 11,
+      "label": "FERIANA"
+    },
+    {
+      "code": 122,
+      "governorate_code": 12,
+      "label": "EL FAOUAR"
+    },
+    {
+      "code": 123,
+      "governorate_code": 12,
+      "label": "DOUZ"
+    },
+    {
+      "code": 124,
+      "governorate_code": 12,
+      "label": "SOUK EL AHAD"
+    },
+    {
+      "code": 125,
+      "governorate_code": 12,
+      "label": "KEBILI SUD"
+    },
+    {
+      "code": 126,
+      "governorate_code": 12,
+      "label": "KEBILI NORD"
+    },
+    {
+      "code": 127,
+      "governorate_code": 13,
+      "label": "NEBEUR"
+    },
+    {
+      "code": 128,
+      "governorate_code": 13,
+      "label": "DAHMANI"
+    },
+    {
+      "code": 129,
+      "governorate_code": 13,
+      "label": "JERISSA"
+    },
+    {
+      "code": 130,
+      "governorate_code": 13,
+      "label": "TOUIREF"
+    },
+    {
+      "code": 131,
+      "governorate_code": 13,
+      "label": "LE SERS"
+    },
+    {
+      "code": 132,
+      "governorate_code": 13,
+      "label": "KEF EST"
+    },
+    {
+      "code": 133,
+      "governorate_code": 13,
+      "label": "KEF OUEST"
+    },
+    {
+      "code": 134,
+      "governorate_code": 13,
+      "label": "KALAA EL KHASBA"
+    },
+    {
+      "code": 135,
+      "governorate_code": 13,
+      "label": "EL KSOUR"
+    },
+    {
+      "code": 136,
+      "governorate_code": 13,
+      "label": "TAJEROUINE"
+    },
+    {
+      "code": 137,
+      "governorate_code": 13,
+      "label": "SAKIET SIDI YOUSSEF"
+    },
+    {
+      "code": 138,
+      "governorate_code": 13,
+      "label": "KALAAT SINANE"
+    },
+    {
+      "code": 139,
+      "governorate_code": 14,
+      "label": "MELLOULECH"
+    },
+    {
+      "code": 140,
+      "governorate_code": 14,
+      "label": "OULED CHAMAKH"
+    },
+    {
+      "code": 141,
+      "governorate_code": 14,
+      "label": "HBIRA"
+    },
+    {
+      "code": 142,
+      "governorate_code": 14,
+      "label": "MAHDIA"
+    },
+    {
+      "code": 143,
+      "governorate_code": 14,
+      "label": "EL JEM"
+    },
+    {
+      "code": 144,
+      "governorate_code": 14,
+      "label": "SOUASSI"
+    },
+    {
+      "code": 145,
+      "governorate_code": 14,
+      "label": "CHEBBA"
+    },
+    {
+      "code": 146,
+      "governorate_code": 14,
+      "label": "BOU MERDES"
+    },
+    {
+      "code": 147,
+      "governorate_code": 14,
+      "label": "SIDI ALOUENE"
+    },
+    {
+      "code": 148,
+      "governorate_code": 14,
+      "label": "CHORBANE"
+    },
+    {
+      "code": 149,
+      "governorate_code": 14,
+      "label": "KSOUR ESSAF"
+    },
+    {
+      "code": 150,
+      "governorate_code": 15,
+      "label": "MANNOUBA"
+    },
+    {
+      "code": 151,
+      "governorate_code": 15,
+      "label": "OUED ELLIL"
+    },
+    {
+      "code": 152,
+      "governorate_code": 15,
+      "label": "MORNAGUIA"
+    },
+    {
+      "code": 153,
+      "governorate_code": 15,
+      "label": "EL BATTAN"
+    },
+    {
+      "code": 154,
+      "governorate_code": 15,
+      "label": "JEDAIDA"
+    },
+    {
+      "code": 155,
+      "governorate_code": 15,
+      "label": "BORJ EL AMRI"
+    },
+    {
+      "code": 156,
+      "governorate_code": 15,
+      "label": "DOUAR HICHER"
+    },
+    {
+      "code": 157,
+      "governorate_code": 15,
+      "label": "TEBOURBA"
+    },
+    {
+      "code": 158,
+      "governorate_code": 16,
+      "label": "MEDENINE SUD"
+    },
+    {
+      "code": 159,
+      "governorate_code": 16,
+      "label": "MEDENINE NORD"
+    },
+    {
+      "code": 160,
+      "governorate_code": 16,
+      "label": "AJIM"
+    },
+    {
+      "code": 161,
+      "governorate_code": 16,
+      "label": "MIDOUN"
+    },
+    {
+      "code": 162,
+      "governorate_code": 16,
+      "label": "BENGUERDANE"
+    },
+    {
+      "code": 163,
+      "governorate_code": 16,
+      "label": "BENI KHEDACHE"
+    },
+    {
+      "code": 164,
+      "governorate_code": 16,
+      "label": "HOUMET ESSOUK"
+    },
+    {
+      "code": 165,
+      "governorate_code": 16,
+      "label": "ZARZIS"
+    },
+    {
+      "code": 166,
+      "governorate_code": 16,
+      "label": "SIDI MAKHLOUF"
+    },
+    {
+      "code": 167,
+      "governorate_code": 17,
+      "label": "MENZEL BOUZELFA"
+    },
+    {
+      "code": 168,
+      "governorate_code": 17,
+      "label": "MENZEL TEMIME"
+    },
+    {
+      "code": 169,
+      "governorate_code": 17,
+      "label": "NABEUL"
+    },
+    {
+      "code": 170,
+      "governorate_code": 17,
+      "label": "HAOUARIA"
+    },
+    {
+      "code": 171,
+      "governorate_code": 17,
+      "label": "EL MIDA"
+    },
+    {
+      "code": 172,
+      "governorate_code": 17,
+      "label": "HAMMAMET"
+    },
+    {
+      "code": 173,
+      "governorate_code": 17,
+      "label": "BOU ARGOUB"
+    },
+    {
+      "code": 174,
+      "governorate_code": 17,
+      "label": "BENI KHALLED"
+    },
+    {
+      "code": 175,
+      "governorate_code": 17,
+      "label": "BENI KHIAR"
+    },
+    {
+      "code": 176,
+      "governorate_code": 17,
+      "label": "BIR MROUA"
+    },
+    {
+      "code": 177,
+      "governorate_code": 17,
+      "label": "HAMMAM GHEZAZ"
+    },
+    {
+      "code": 178,
+      "governorate_code": 17,
+      "label": "DAR CHAABANE EL FEHRI"
+    },
+    {
+      "code": 179,
+      "governorate_code": 17,
+      "label": "SOLIMAN"
+    },
+    {
+      "code": 180,
+      "governorate_code": 17,
+      "label": "KELIBIA"
+    },
+    {
+      "code": 181,
+      "governorate_code": 17,
+      "label": "GROMBALIA"
+    },
+    {
+      "code": 182,
+      "governorate_code": 17,
+      "label": "KORBA"
+    },
+    {
+      "code": 183,
+      "governorate_code": 18,
+      "label": "MENZEL CHAKER"
+    },
+    {
+      "code": 184,
+      "governorate_code": 18,
+      "label": "MAHRAS"
+    },
+    {
+      "code": 185,
+      "governorate_code": 18,
+      "label": "HENCHA"
+    },
+    {
+      "code": 186,
+      "governorate_code": 18,
+      "label": "ESSKHIRA"
+    },
+    {
+      "code": 187,
+      "governorate_code": 18,
+      "label": "EL AMRA"
+    },
+    {
+      "code": 188,
+      "governorate_code": 18,
+      "label": "GHRAIBA"
+    },
+    {
+      "code": 189,
+      "governorate_code": 18,
+      "label": "BIR ALI BEN KHELIFA"
+    },
+    {
+      "code": 190,
+      "governorate_code": 18,
+      "label": "JEBENIANA"
+    },
+    {
+      "code": 191,
+      "governorate_code": 18,
+      "label": "SAKIET EDDAIER"
+    },
+    {
+      "code": 192,
+      "governorate_code": 18,
+      "label": "SAKIET EZZIT"
+    },
+    {
+      "code": 193,
+      "governorate_code": 18,
+      "label": "SFAX MEDINA"
+    },
+    {
+      "code": 194,
+      "governorate_code": 18,
+      "label": "SFAX SUD"
+    },
+    {
+      "code": 195,
+      "governorate_code": 18,
+      "label": "SFAX EST"
+    },
+    {
+      "code": 196,
+      "governorate_code": 18,
+      "label": "KERKENAH"
+    },
+    {
+      "code": 197,
+      "governorate_code": 18,
+      "label": "AGAREB"
+    },
+    {
+      "code": 198,
+      "governorate_code": 19,
+      "label": "MAKTHAR"
+    },
+    {
+      "code": 199,
+      "governorate_code": 19,
+      "label": "ROHIA"
+    },
+    {
+      "code": 200,
+      "governorate_code": 19,
+      "label": "KRIB"
+    },
+    {
+      "code": 201,
+      "governorate_code": 19,
+      "label": "EL AROUSSA"
+    },
+    {
+      "code": 202,
+      "governorate_code": 19,
+      "label": "BOU ARADA"
+    },
+    {
+      "code": 203,
+      "governorate_code": 19,
+      "label": "BARGOU"
+    },
+    {
+      "code": 204,
+      "governorate_code": 19,
+      "label": "SILIANA SUD"
+    },
+    {
+      "code": 205,
+      "governorate_code": 19,
+      "label": "SIDI BOUROUIS"
+    },
+    {
+      "code": 206,
+      "governorate_code": 19,
+      "label": "KESRA"
+    },
+    {
+      "code": 207,
+      "governorate_code": 19,
+      "label": "GAAFOUR"
+    },
+    {
+      "code": 208,
+      "governorate_code": 20,
+      "label": "HERGLA"
+    },
+    {
+      "code": 209,
+      "governorate_code": 20,
+      "label": "MSAKEN"
+    },
+    {
+      "code": 210,
+      "governorate_code": 20,
+      "label": "AKOUDA"
+    },
+    {
+      "code": 211,
+      "governorate_code": 20,
+      "label": "ENFIDHA"
+    },
+    {
+      "code": 212,
+      "governorate_code": 20,
+      "label": "KALAA ESSGHIRA"
+    },
+    {
+      "code": 213,
+      "governorate_code": 20,
+      "label": "KALAA EL KEBIRA"
+    },
+    {
+      "code": 214,
+      "governorate_code": 20,
+      "label": "BOU FICHA"
+    },
+    {
+      "code": 215,
+      "governorate_code": 20,
+      "label": "HAMMAM SOUSSE"
+    },
+    {
+      "code": 216,
+      "governorate_code": 20,
+      "label": "SOUSSE MEDINA"
+    },
+    {
+      "code": 217,
+      "governorate_code": 20,
+      "label": "SOUSSE ERRIADH"
+    },
+    {
+      "code": 218,
+      "governorate_code": 20,
+      "label": "SOUSSE JAOUHARA"
+    },
+    {
+      "code": 219,
+      "governorate_code": 20,
+      "label": "SIDI EL HENI"
+    },
+    {
+      "code": 220,
+      "governorate_code": 20,
+      "label": "SIDI BOU ALI"
+    },
+    {
+      "code": 221,
+      "governorate_code": 20,
+      "label": "KONDAR"
+    },
+    {
+      "code": 222,
+      "governorate_code": 21,
+      "label": "SMAR"
+    },
+    {
+      "code": 223,
+      "governorate_code": 21,
+      "label": "DHEHIBA"
+    },
+    {
+      "code": 224,
+      "governorate_code": 21,
+      "label": "BIR LAHMAR"
+    },
+    {
+      "code": 225,
+      "governorate_code": 21,
+      "label": "TATAOUINE"
+    },
+    {
+      "code": 226,
+      "governorate_code": 21,
+      "label": "TATAOUINE SUD"
+    },
+    {
+      "code": 227,
+      "governorate_code": 21,
+      "label": "TATAOUINE NORD"
+    },
+    {
+      "code": 228,
+      "governorate_code": 21,
+      "label": "REMADA"
+    },
+    {
+      "code": 229,
+      "governorate_code": 21,
+      "label": "GHOMRASSEN"
+    },
+    {
+      "code": 230,
+      "governorate_code": 22,
+      "label": "NEFTA"
+    },
+    {
+      "code": 231,
+      "governorate_code": 22,
+      "label": "TOZEUR"
+    },
+    {
+      "code": 232,
+      "governorate_code": 22,
+      "label": "TAMEGHZA"
+    },
+    {
+      "code": 233,
+      "governorate_code": 22,
+      "label": "HEZOUA"
+    },
+    {
+      "code": 234,
+      "governorate_code": 22,
+      "label": "DEGUECHE"
+    },
+    {
+      "code": 235,
+      "governorate_code": 23,
+      "label": "EL MENZAH"
+    },
+    {
+      "code": 236,
+      "governorate_code": 23,
+      "label": "EL OUERDIA"
+    },
+    {
+      "code": 237,
+      "governorate_code": 23,
+      "label": "LA MARSA"
+    },
+    {
+      "code": 238,
+      "governorate_code": 23,
+      "label": "EL BOUHAIRA"
+    },
+    {
+      "code": 239,
+      "governorate_code": 23,
+      "label": "ETTAHRIR"
+    },
+    {
+      "code": 240,
+      "governorate_code": 23,
+      "label": "EL HRAIRIA"
+    },
+    {
+      "code": 241,
+      "governorate_code": 23,
+      "label": "EL KHADRA"
+    },
+    {
+      "code": 242,
+      "governorate_code": 23,
+      "label": "EZZOUHOUR"
+    },
+    {
+      "code": 243,
+      "governorate_code": 23,
+      "label": "SIOUMI"
+    },
+    {
+      "code": 244,
+      "governorate_code": 23,
+      "label": "EL KABBARIA"
+    },
+    {
+      "code": 245,
+      "governorate_code": 23,
+      "label": "KRAM"
+    },
+    {
+      "code": 246,
+      "governorate_code": 23,
+      "label": "EL OMRANE"
+    },
+    {
+      "code": 247,
+      "governorate_code": 23,
+      "label": "EL OMRANE SUPERIEUR"
+    },
+    {
+      "code": 248,
+      "governorate_code": 23,
+      "label": "TUNIS EL MEDINA"
+    },
+    {
+      "code": 249,
+      "governorate_code": 23,
+      "label": "BAB BHAR"
+    },
+    {
+      "code": 250,
+      "governorate_code": 23,
+      "label": "BAB SOUIKA"
+    },
+    {
+      "code": 251,
+      "governorate_code": 23,
+      "label": "LE BARDO"
+    },
+    {
+      "code": 252,
+      "governorate_code": 23,
+      "label": "LA GOULETTE"
+    },
+    {
+      "code": 253,
+      "governorate_code": 23,
+      "label": "JEBEL JELOUD"
+    },
+    {
+      "code": 254,
+      "governorate_code": 23,
+      "label": "SIDI EL BECHIR"
+    },
+    {
+      "code": 255,
+      "governorate_code": 24,
+      "label": "ENNADHOUR"
+    },
+    {
+      "code": 256,
+      "governorate_code": 24,
+      "label": "EL FAHS"
+    },
+    {
+      "code": 257,
+      "governorate_code": 24,
+      "label": "BIR MCHERGA"
+    },
+    {
+      "code": 258,
+      "governorate_code": 24,
+      "label": "HAMMAM ZRIBA"
+    },
+    {
+      "code": 259,
+      "governorate_code": 24,
+      "label": "SAOUEF"
+    },
+    {
+      "code": 260,
+      "governorate_code": 24,
+      "label": "ZAGHOUAN"
+    },
+    {
+      "code": 261,
+      "governorate_code": 23,
+      "label": "SIDI HASSINE"
+    },
+    {
+      "code": 262,
+      "governorate_code": 23,
+      "label": "CARTHAGE"
+    },
+    {
+      "code": 999,
+      "governorate_code": 99,
+      "label": "ETRANGER"
+    }
+  ]
+}
